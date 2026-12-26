@@ -15,6 +15,7 @@ git clone https://github.com/nixrajput/mcp-vitest-docs.git
 cd mcp-vitest-docs
 npm install
 git config core.hooksPath .githooks   # optional: runs the checks below before each push
+git config commit.template .gitmessage # optional: shows the commit format
 npm run dev
 ```
 

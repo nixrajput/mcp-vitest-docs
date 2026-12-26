@@ -5,6 +5,19 @@ description: What changed release to release, and how to keep the old behavior i
 
 Each section below covers one upgrade. Everything not listed keeps working as before.
 
+## 0.5.1 to 0.6.0
+
+The minimum versions of the peer dependencies went up, so upgrade those packages together with mcp-vitest.
+
+| Change                                                                                           | Effect                                                                                                                                                                                              | If it bites                                                                   |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **vitest minimum is now `^4.1.12 \|\| ^5.0.3`.**                                                 | It was `^3.2.0 \|\| ^4.0.0`. vitest 3 is no longer supported, and neither is vitest 4 before 4.1.12.                                                                                                | Upgrade vitest in the same change, or stay on 0.5.1 until you upgrade vitest. |
+| **`@modelcontextprotocol/sdk` minimum is now `^1.32.0`.**                                        | It was `^1.17.0`. This affects SDK v1 servers only.                                                                                                                                                 | Upgrade the SDK in the same change, or stay on 0.5.1 until you do.            |
+| **`@modelcontextprotocol/client` and `@modelcontextprotocol/server` minimums are now `^2.3.0`.** | They were `^2.0.0`. This affects SDK v2 servers only.                                                                                                                                               | Upgrade both packages in the same change, or stay on 0.5.1 until you do.      |
+| **The matcher types no longer return the type of the value under test.**                         | `toHaveTool`, `toHaveResource` and `toHavePrompt` return `Promise<void>`. The result matchers return `void`, or `Promise<void>` under `.resolves` and `.rejects`. Behavior at run time is the same. | Remove any code that reads the return value of a matcher. Keep the `await`.   |
+
+The SDK packages are still optional peers, so only the major you use matters. mcp-vitest itself still needs Node `>=20`, but vitest 5 needs Node `^22.12.0 || ^24.0.0 || >=26.0.0`. On Node 20, use vitest `^4.1.12`.
+
 ## 0.5.0 to 0.5.1
 
 A patch, but one behavior change can surface as a new failure, and it does so on purpose.

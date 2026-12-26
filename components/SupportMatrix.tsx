@@ -1,10 +1,10 @@
 const REQUIREMENTS = [
   { label: "Node.js", value: ">=20" },
-  { label: "vitest", value: "^3.2.0 || ^4.0.0" },
+  { label: "vitest", value: "^4.1.12 || ^5.0.3" },
   { label: "Module format", value: "ESM only" },
-  { label: "@modelcontextprotocol/sdk", value: "^1.17.0, optional" },
-  { label: "@modelcontextprotocol/client", value: "^2.0.0, optional" },
-  { label: "@modelcontextprotocol/server", value: "^2.0.0, optional" },
+  { label: "@modelcontextprotocol/sdk", value: "^1.32.0, optional" },
+  { label: "@modelcontextprotocol/client", value: "^2.3.0, optional" },
+  { label: "@modelcontextprotocol/server", value: "^2.3.0, optional" },
 ] as const;
 
 const EXPORTS = [".", "./matchers", "./setup", "./snapshot", "./auth"];
